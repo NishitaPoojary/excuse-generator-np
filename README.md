@@ -1,8 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 💀 AI Excuse Generator
 
-## Getting Started
+Bail out of anything with Elite Gen-Z AI Vibes ✨
 
-First, run the development server:
+An AI-powered excuse generator built with Next.js and Google's Gemini API. This app cooks up the perfect, most believable (and sometimes unhinged) Gen Z style excuses depending on who you need to bail on. No cap, this AI is cracked fr fr 🧢.
+
+## 🚀 Features
+
+- **Customizable Excuses**: Select the recipient (Boss, Teacher, Friend, Parents, or Partner) to generate tailored excuses.
+- **AI-Powered**: Uses Google's Gemini 2.5 Flash model for lightning-fast and creative excuse generation.
+- **One-Click Copy**: Easily copy your generated excuse to your clipboard so you can paste it right into your chats. 
+- **Believability Score**: Get an AI-rated score out of 10 on how believable your excuse is.
+- **Elite Vibes**: A slick, modern, dark-mode UI with beautiful glowing gradients and micro-animations built using Tailwind CSS.
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js](https://nextjs.org/) (App Router)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **AI Model**: [Google Generative AI](https://ai.google.dev/) (Gemini 2.5 Flash)
+- **Deployment**: Ready for Vercel
+
+## 💻 Getting Started
+
+1. Clone the repository and install dependencies:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+2. Set up your environment variables. Create a `.env.local` or `.env` file in the root directory and add your Google Gemini API key:
+
+```env
+GEMINI_API_KEY=your_actual_api_key_here
+```
+
+3. Run the development server:
 
 ```bash
 npm run dev
@@ -10,27 +45,14 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3000](http://localhost:3000) with your browser to see the app in action!
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 📝 License
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project is open-source and free to use.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Made to save you from awkward situations. You're welcome.*
