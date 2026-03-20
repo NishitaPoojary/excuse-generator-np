@@ -9,6 +9,7 @@ export default function Home() {
   const [score, setScore] = useState("");
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [message, setMessage] = useState(""); // NEW STATE
 
   async function generate() {
     if (!situation.trim()) return;
@@ -16,6 +17,7 @@ export default function Home() {
     setLoading(true);
     setCopied(false);
     setExcuse("");
+    setMessage(""); // reset message
 
     try {
       const res = await fetch("/api/excuse", {
@@ -28,7 +30,6 @@ export default function Home() {
       if (!res.ok) {
         setExcuse("Error: " + (data.error || "Failed to cook up an excuse."));
         setScore("?");
-        setReaction("Yikes (Error)");
         return;
       }
 
@@ -41,6 +42,40 @@ export default function Home() {
     } finally {
       setLoading(false);
     }
+  }
+
+  //  NEW FUNCTION
+  function generateMessage() {
+    if (!excuse) return;
+
+    let msg = "";
+
+    switch (target) {
+      case "Teacher":
+        msg = `Dear Sir/Ma’am,\n\n${excuse}\n\nI sincerely apologize for the inconvenience and appreciate your understanding.\n\nRegards`;
+        break;
+
+      case "Boss":
+        msg = `Hi,\n\n${excuse}\n\nApologies for any inconvenience caused. I’ll ensure this doesn’t happen again.\n\nThanks`;
+        break;
+
+      case "Friend":
+        msg = `Bro 😭 ${excuse} pls don’t be mad 💀`;
+        break;
+
+      case "Parents":
+        msg = `I'm really sorry 🙏 ${excuse}. I understand if you're upset, but I’ll make sure to do better.`;
+        break;
+
+      case "Partner":
+        msg = `Hey ❤️\n\n${excuse}\n\nI hope you understand… I’ll make it up to you 🥺`;
+        break;
+
+      default:
+        msg = excuse;
+    }
+
+    setMessage(msg);
   }
 
   const handleCopy = () => {
@@ -84,7 +119,7 @@ export default function Home() {
             <label className="text-sm font-semibold text-zinc-300 ml-1">Who is this for?</label>
             <div className="relative">
               <select
-                className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-white appearance-none focus:outline-none focus:ring-2 focus:ring-fuchsia-500 transition-all font-medium"
+                className="w-full bg-black/40 border border-white/10 rounded-2xl p-4 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-fuchsia-500 transition-all resize-none h-28 h-auto"
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
               >
@@ -94,9 +129,6 @@ export default function Home() {
                 <option value="Parents">Parents 🏠</option>
                 <option value="Partner">Partner ❤️</option>
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-zinc-400">
-                ▼
-              </div>
             </div>
           </div>
 
@@ -133,6 +165,22 @@ export default function Home() {
                 "{excuse}"
               </p>
             </div>
+
+            {/* NEW BUTTON */}
+            <button
+              onClick={generateMessage}
+              className="mt-4 text-xs font-semibold px-3 py-1.5 bg-fuchsia-500/20 hover:bg-fuchsia-500/30 rounded-lg transition-colors border border-white/10"
+            >
+              Generate Message ✉️
+            </button>
+
+            {/*  NEW MESSAGE DISPLAY */}
+            {message && (
+              <div className="mt-6 bg-black/30 p-5 rounded-2xl border border-white/5">
+                <h3 className="text-lg font-bold mb-2">Generated Message:</h3>
+                <p className="text-zinc-200 whitespace-pre-line">{message}</p>
+              </div>
+            )}
 
             <div className="mt-5 grid grid-cols-1 gap-4">
               <div className="bg-white/5 rounded-xl p-4 border border-white/5 text-center">
